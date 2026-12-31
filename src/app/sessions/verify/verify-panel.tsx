@@ -1,5 +1,6 @@
 "use client";
 
+import { FormError } from "@/components/reui/form-error";
 import {
   useEffect,
   useLayoutEffect,
@@ -24,7 +25,7 @@ import {
   Zap,
 } from "lucide-react";
 import { gsap } from "gsap";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -418,9 +419,7 @@ export default function VerifyPanel() {
             </div>
 
             {error && (
-              <div ref={errorRef} role="alert" className="mt-6 rounded-xl border border-destructive/25 bg-destructive/5 px-4 py-3 text-sm leading-5 text-destructive">
-                {error}
-              </div>
+              <FormError ref={errorRef} title="Email verification failed" className="mt-6">{error}</FormError>
             )}
 
             <form onSubmit={handleSubmit} noValidate className="mt-8">

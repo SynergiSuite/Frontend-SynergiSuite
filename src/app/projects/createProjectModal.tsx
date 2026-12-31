@@ -1,5 +1,6 @@
 "use client";
 
+import { FormError } from "@/components/reui/form-error";
 import React, { useState, useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import {
@@ -11,7 +12,7 @@ import {
   UsersRound,
   X,
 } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -26,7 +27,6 @@ import {
 import {
   Field,
   FieldDescription,
-  FieldError,
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
@@ -237,9 +237,7 @@ export default function CreateProjectModal({
         <form onSubmit={handleSubmit} noValidate>
           <div ref={contentRef} className="px-6 py-5 sm:px-8 space-y-5">
             {error && (
-              <FieldError className="rounded-xl border border-destructive/20 bg-destructive/5 px-4 py-3">
-                {error}
-              </FieldError>
+              <FormError title="Unable to create project">{error}</FormError>
             )}
 
             <Card data-form-section variant="subtle" size="sm">

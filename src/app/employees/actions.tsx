@@ -11,7 +11,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { gsap } from "gsap";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";

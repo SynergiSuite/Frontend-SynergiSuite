@@ -1,14 +1,15 @@
+import { RecoveryLink } from "@/components/reui/recovery-link";
+import { getAuthErrorMessage, readAuthResponse } from "@/lib/auth-errors";
+import { FormError } from "@/components/reui/form-error";
 import React from "react";
 import { useRouter } from "next/navigation";
 import { loginSchema } from "./schema/loginSchema";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { LockKeyhole, Mail, Terminal } from "lucide-react";
-import { motion } from "framer-motion";
+import { LockKeyhole, Mail } from "lucide-react";
 import { Button } from "@/global/buttons";
 import { useState } from "react";
 import { ZodError } from "zod";
 import { CookieManager } from "@/lib/cookieManager";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 
 export default function Signin() {
   const [isLoading, setIsLoading] = useState(false);
@@ -30,6 +31,7 @@ export default function Signin() {
       const validation = loginSchema.safeParse(data);
       if (!validation.success) {
         setError(validation.error.issues[0]?.message || "Invalid Input");
+        setIsLoading(false);
         return;
       }
       const userData = validation.data;
@@ -42,13 +44,11 @@ export default function Signin() {
         body: JSON.stringify(userData),
       });
 
-      const responseData = await res.json();
-
-      if (!res.ok) {
-        throw new Error(
-          responseData.message || "Failed to login. Try Again later.",
-        );
-      }
+      const responseData = await readAuthResponse<Awaited<ReturnType<Response["json"]>>>(
+        res,
+        "We could not sign you in. Please check your email and password and try again.",
+        "signin",
+      );
 
       CookieManager("set", "user-id", responseData.user_id);
       CookieManager("set", "access-token", responseData.access_token);
@@ -137,10 +137,8 @@ export default function Signin() {
     } catch (error) {
       if (error instanceof ZodError) {
         setError(error.issues[0]?.message || "Invalid input");
-      } else if (error instanceof Error) {
-        setError(error.message || "Something went wrong. Try again later.");
       } else {
-        setError("Unknown error occurred.");
+        setError(getAuthErrorMessage(error, "Something went wrong. Please try again."));
       }
       setIsLoading(false);
     }
@@ -155,22 +153,7 @@ export default function Signin() {
       >
         {/* Error Alert */}
         {error && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.3 }}
-          >
-            <Alert variant="destructive" className="bg-red-500/10 border border-red-500/20 text-red-200 rounded-xl px-4 py-3 flex items-start gap-3 shadow-[0_0_15px_rgba(239,68,68,0.1)]">
-              <Terminal className="text-red-400 mt-0.5" size={18} />
-              <div>
-                <AlertTitle className="text-red-400 font-semibold text-sm">OOPs!</AlertTitle>
-                <AlertDescription className="text-red-200/80 text-xs mt-1">
-                  {error}
-                </AlertDescription>
-              </div>
-            </Alert>
-          </motion.div>
+          <FormError title="Unable to sign in">{error}</FormError>
         )}
 
         {/* Email Input */}
@@ -221,12 +204,7 @@ export default function Signin() {
 
         {/* Forgot Password */}
         <div className="pt-1 text-end">
-          <a href="#" onClick={(e) => e.preventDefault()} className="group">
-            <p className="text-white/40 group-hover:text-[#5271ff] transition-colors duration-200 text-sm font-medium inline-block relative">
-              Forgot Password?
-              <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[#5271ff] transition-all duration-300 group-hover:w-full" />
-            </p>
-          </a>
+          <RecoveryLink className="text-sm text-white/40 hover:text-white" />
         </div>
 
         {/* Submit button */}

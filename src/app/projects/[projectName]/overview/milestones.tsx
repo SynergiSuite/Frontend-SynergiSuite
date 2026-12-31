@@ -10,7 +10,7 @@ import {
   Share2,
   Trash2,
 } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { DeleteMilestone } from "../apis/deleteMilestone";

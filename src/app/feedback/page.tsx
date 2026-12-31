@@ -11,7 +11,7 @@ import React, {
 import { gsap } from "gsap";
 import { AlertCircle, Plus, RefreshCw } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 import { Button } from "@/components/ui/button";
 import { CookieManager } from "@/lib/cookieManager";
 import { getAllProjectsApi } from "@/app/projects/apis/getAllProjectsApi";

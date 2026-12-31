@@ -1,5 +1,8 @@
 "use client";
 
+import { getAuthErrorMessage, readAuthResponse } from "@/lib/auth-errors";
+import { RecoveryLink } from "@/components/reui/recovery-link";
+import { FormError } from "@/components/reui/form-error";
 import { useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -14,7 +17,7 @@ import {
   UsersRound,
   Zap,
 } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 import type { ZodIssue } from "zod";
 import { gsap } from "gsap";
 
@@ -68,19 +71,6 @@ type AuthPanelProps = {
 
 const inputClassName =
   "h-12 w-full rounded-xl border border-v2-neutral-300 bg-v2-neutral-100 px-4 text-sm text-v2-neutral-600 outline-none transition-[border-color,box-shadow,background-color] placeholder:text-v2-neutral-300 hover:border-v2-neutral-400 focus:border-v2-neutral-600 focus:ring-[3px] focus:ring-v2-neutral-400/20 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/15 disabled:cursor-not-allowed disabled:opacity-50";
-
-function getErrorMessage(payload: unknown, fallback: string) {
-  if (
-    typeof payload === "object" &&
-    payload !== null &&
-    "message" in payload &&
-    typeof payload.message === "string"
-  ) {
-    return payload.message;
-  }
-
-  return fallback;
-}
 
 function issuesToFieldErrors(issues: ZodIssue[]) {
   return issues.reduce<FieldErrors>((errors, issue) => {
@@ -272,11 +262,11 @@ export default function AuthPanel({ initialMode }: AuthPanelProps) {
       },
       body: JSON.stringify(validation.data),
     });
-    const payload = (await response.json()) as AuthResponse;
-
-    if (!response.ok) {
-      throw new Error(getErrorMessage(payload, "We could not sign you in. Please try again."));
-    }
+    const payload = await readAuthResponse<AuthResponse>(
+      response,
+      "We could not sign you in. Please check your email and password and try again.",
+      "signin",
+    );
 
     saveIdentity(payload);
 
@@ -331,13 +321,11 @@ export default function AuthPanel({ initialMode }: AuthPanelProps) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(validation.data),
     });
-    const payload = (await response.json()) as AuthResponse;
-
-    if (!response.ok) {
-      throw new Error(
-        getErrorMessage(payload, "We could not create your account. Please try again."),
-      );
-    }
+    const payload = await readAuthResponse<AuthResponse>(
+      response,
+      "We could not create your account. Please try again.",
+      "signup",
+    );
 
     await requestEmailVerification(payload.access_token);
     saveIdentity(payload);
@@ -361,9 +349,7 @@ export default function AuthPanel({ initialMode }: AuthPanelProps) {
       }
     } catch (error) {
       setFormError(
-        error instanceof Error
-          ? error.message
-          : "Something went wrong. Please try again.",
+        getAuthErrorMessage(error, "Something went wrong. Please try again."),
       );
     } finally {
       setIsSubmitting(false);
@@ -469,150 +455,141 @@ export default function AuthPanel({ initialMode }: AuthPanelProps) {
               </div>
 
               {formError && (
-                <div ref={errorRef} role="alert" className="mb-5 rounded-xl border border-destructive/25 bg-destructive/5 px-4 py-3 text-sm leading-5 text-destructive">
-                  {formError}
-                </div>
+                <FormError ref={errorRef} title={isSignup ? "Unable to create account" : "Unable to sign in"} className="mb-5">{formError}</FormError>
               )}
 
               <form onSubmit={handleSubmit} noValidate>
-              <FieldGroup>
-                {isSignup && (
-                  <Field data-invalid={Boolean(fieldErrors.name)}>
-                    <FieldLabel htmlFor="signup-name">Full name</FieldLabel>
-                    <input
-                      id="signup-name"
-                      name="name"
-                      type="text"
-                      autoComplete="name"
-                      placeholder="Your full name"
-                      value={name}
-                      disabled={isSubmitting}
-                      aria-invalid={Boolean(fieldErrors.name)}
-                      aria-describedby={fieldErrors.name ? "signup-name-error" : undefined}
-                      data-slot="input"
-                      className={inputClassName}
-                      onChange={(event) => {
-                        setName(event.target.value);
-                        clearFieldError("name");
-                      }}
-                    />
-                    <FieldError id="signup-name-error">{fieldErrors.name}</FieldError>
-                  </Field>
-                )}
-
-                <Field data-invalid={Boolean(fieldErrors.email)}>
-                  <FieldLabel htmlFor="auth-email">Work email</FieldLabel>
-                  <input
-                    id="auth-email"
-                    name="email"
-                    type="email"
-                    inputMode="email"
-                    autoComplete="email"
-                    placeholder="you@company.com"
-                    value={email}
-                    disabled={isSubmitting}
-                    aria-invalid={Boolean(fieldErrors.email)}
-                    aria-describedby={
-                      fieldErrors.email
-                        ? "auth-email-error"
-                        : isSignup
-                          ? "auth-email-description"
-                          : undefined
-                    }
-                    data-slot="input"
-                    className={inputClassName}
-                    onChange={(event) => {
-                      setEmail(event.target.value);
-                      clearFieldError("email");
-                    }}
-                  />
-                  {isSignup && !fieldErrors.email && (
-                    <FieldDescription id="auth-email-description">
-                      We&apos;ll use this for account verification.
-                    </FieldDescription>
+                <FieldGroup>
+                  {isSignup && (
+                    <Field data-invalid={Boolean(fieldErrors.name)}>
+                      <FieldLabel htmlFor="signup-name">Full name</FieldLabel>
+                      <input
+                        id="signup-name"
+                        name="name"
+                        type="text"
+                        autoComplete="name"
+                        placeholder="Your full name"
+                        value={name}
+                        disabled={isSubmitting}
+                        aria-invalid={Boolean(fieldErrors.name)}
+                        aria-describedby={fieldErrors.name ? "signup-name-error" : undefined}
+                        data-slot="input"
+                        className={inputClassName}
+                        onChange={(event) => {
+                          setName(event.target.value);
+                          clearFieldError("name");
+                        }}
+                      />
+                      <FieldError id="signup-name-error">{fieldErrors.name}</FieldError>
+                    </Field>
                   )}
-                  <FieldError id="auth-email-error">{fieldErrors.email}</FieldError>
-                </Field>
 
-                <Field data-invalid={Boolean(fieldErrors.password)}>
-                  <div className="flex items-center justify-between gap-4">
-                    <FieldLabel htmlFor="auth-password">Password</FieldLabel>
-                    {!isSignup && (
-                      <Button
-                        type="button"
-                        variant="link"
-                        className="text-xs font-medium text-v2-neutral-400 hover:text-v2-neutral-600"
-                        onClick={() => toast.info("Password recovery will be available soon.")}
-                      >
-                        Forgot password?
-                      </Button>
-                    )}
-                  </div>
-                  <div className="relative">
+                  <Field data-invalid={Boolean(fieldErrors.email)}>
+                    <FieldLabel htmlFor="auth-email">Email</FieldLabel>
                     <input
-                      id="auth-password"
-                      name="password"
-                      type={showPassword ? "text" : "password"}
-                      autoComplete={isSignup ? "new-password" : "current-password"}
-                      placeholder="At least 8 characters"
-                      value={password}
+                      id="auth-email"
+                      name="email"
+                      type="email"
+                      inputMode="email"
+                      autoComplete="email"
+                      placeholder="you@company.com"
+                      value={email}
                       disabled={isSubmitting}
-                      aria-invalid={Boolean(fieldErrors.password)}
+                      aria-invalid={Boolean(fieldErrors.email)}
                       aria-describedby={
-                        fieldErrors.password
-                          ? "auth-password-error"
+                        fieldErrors.email
+                          ? "auth-email-error"
                           : isSignup
-                            ? "auth-password-description"
+                            ? "auth-email-description"
                             : undefined
                       }
                       data-slot="input"
-                      className={`${inputClassName} pr-12`}
+                      className={inputClassName}
                       onChange={(event) => {
-                        setPassword(event.target.value);
-                        clearFieldError("password");
+                        setEmail(event.target.value);
+                        clearFieldError("email");
                       }}
                     />
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon-sm"
-                      disabled={isSubmitting}
-                      aria-label={showPassword ? "Hide password" : "Show password"}
-                      aria-pressed={showPassword}
-                      onClick={() => setShowPassword((visible) => !visible)}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 text-v2-neutral-400 hover:bg-v2-neutral-200/70 hover:text-v2-neutral-600 active:scale-100"
-                    >
-                      {showPassword ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
-                    </Button>
-                  </div>
-                  {isSignup && !fieldErrors.password && (
-                    <FieldDescription id="auth-password-description">
-                      Use 8 or more characters.
-                    </FieldDescription>
-                  )}
-                  <FieldError id="auth-password-error">{fieldErrors.password}</FieldError>
-                </Field>
+                    {isSignup && !fieldErrors.email && (
+                      <FieldDescription id="auth-email-description">
+                        We&apos;ll use this for account verification.
+                      </FieldDescription>
+                    )}
+                    <FieldError id="auth-email-error">{fieldErrors.email}</FieldError>
+                  </Field>
 
-                <Button
-                  type="submit"
-                  size="lg"
-                  disabled={isSubmitting}
-                  aria-busy={isSubmitting}
-                  className="mt-1 w-full text-sm"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <LoaderCircle className="animate-spin" aria-hidden="true" />
-                      {isSignup ? "Creating account..." : "Signing in..."}
-                    </>
-                  ) : (
-                    <>
-                      {isSignup ? "Create account" : "Sign in"}
-                      <ArrowRight aria-hidden="true" />
-                    </>
-                  )}
-                </Button>
-              </FieldGroup>
+                  <Field data-invalid={Boolean(fieldErrors.password)}>
+                    <div className="flex items-center justify-between gap-4">
+                      <FieldLabel htmlFor="auth-password">Password</FieldLabel>
+                      {!isSignup && (
+                        <RecoveryLink />
+                      )}
+                    </div>
+                    <div className="relative">
+                      <input
+                        id="auth-password"
+                        name="password"
+                        type={showPassword ? "text" : "password"}
+                        autoComplete={isSignup ? "new-password" : "current-password"}
+                        placeholder="At least 8 characters"
+                        value={password}
+                        disabled={isSubmitting}
+                        aria-invalid={Boolean(fieldErrors.password)}
+                        aria-describedby={
+                          fieldErrors.password
+                            ? "auth-password-error"
+                            : isSignup
+                              ? "auth-password-description"
+                              : undefined
+                        }
+                        data-slot="input"
+                        className={`${inputClassName} pr-12`}
+                        onChange={(event) => {
+                          setPassword(event.target.value);
+                          clearFieldError("password");
+                        }}
+                      />
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon-sm"
+                        disabled={isSubmitting}
+                        aria-label={showPassword ? "Hide password" : "Show password"}
+                        aria-pressed={showPassword}
+                        onClick={() => setShowPassword((visible) => !visible)}
+                        className="absolute right-2 top-1/2 -translate-y-1/2 text-v2-neutral-400 hover:bg-v2-neutral-200/70 hover:text-v2-neutral-600 active:scale-100"
+                      >
+                        {showPassword ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+                      </Button>
+                    </div>
+                    {isSignup && !fieldErrors.password && (
+                      <FieldDescription id="auth-password-description">
+                        Use 8 or more characters.
+                      </FieldDescription>
+                    )}
+                    <FieldError id="auth-password-error">{fieldErrors.password}</FieldError>
+                  </Field>
+
+                  <Button
+                    type="submit"
+                    size="lg"
+                    disabled={isSubmitting}
+                    aria-busy={isSubmitting}
+                    className="mt-1 w-full text-sm"
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <LoaderCircle className="animate-spin" aria-hidden="true" />
+                        {isSignup ? "Creating account..." : "Signing in..."}
+                      </>
+                    ) : (
+                      <>
+                        {isSignup ? "Create account" : "Sign in"}
+                        <ArrowRight aria-hidden="true" />
+                      </>
+                    )}
+                  </Button>
+                </FieldGroup>
               </form>
 
               <div className="mt-7 flex items-center justify-center gap-2 text-sm text-v2-neutral-400">

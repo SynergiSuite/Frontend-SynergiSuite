@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { UsersRound } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState, useRef } from "react";
 import { AnimatePresence } from "framer-motion";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 import { gsap } from "gsap";
 
 import SubHeader from "./subHeadingSearchbar";

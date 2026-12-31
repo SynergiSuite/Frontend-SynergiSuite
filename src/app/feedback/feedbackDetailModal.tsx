@@ -16,7 +16,7 @@ import {
   Star,
   X,
 } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 import { Button } from "@/components/ui/button";
 import ShareToChatDialog from "@/app/collab-station/components/ShareToChatDialog";
 import { isClientRole } from "@/app/collab-station/helpers/mainHelper";

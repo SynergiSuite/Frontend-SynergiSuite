@@ -9,7 +9,7 @@ import {
   SessionHistoryResponse,
 } from "./apis/getSessionHistory";
 import { gsap } from "gsap";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 import { CookieManager } from "@/lib/cookieManager";
 
 export interface MessageType {

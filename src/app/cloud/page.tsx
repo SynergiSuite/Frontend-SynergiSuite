@@ -9,7 +9,7 @@ import React, {
   useCallback,
 } from "react";
 import { AnimatePresence } from "framer-motion";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 import { gsap } from "gsap";
 import { RefreshCw, Upload } from "lucide-react";
 

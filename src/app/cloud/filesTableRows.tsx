@@ -16,7 +16,7 @@ import {
   User,
   LoaderCircle,
 } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 import { FileType } from "./statesCards";
 import { getViewUrlApi } from "./apis/getViewUrlApi";
 

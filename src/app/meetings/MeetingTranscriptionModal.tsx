@@ -1,5 +1,6 @@
 "use client";
 
+import { FormError } from "@/components/reui/form-error";
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -15,13 +16,12 @@ import {
   FileText,
   Clock,
   Sparkles,
-  AlertCircle,
   FileAudio,
   RefreshCw,
   Sliders,
   Radio,
 } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 import { useRouter } from "next/navigation";
 import {
   transcribeAudioApi,
@@ -556,13 +556,7 @@ export default function MeetingTranscriptionModal({
 
             {/* Error Message Display */}
             {error && (
-              <div className="flex items-start gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-rose-300 text-xs">
-                <AlertCircle size={18} className="shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-bold">Transcription Error</p>
-                  <p className="mt-0.5 opacity-80">{error}</p>
-                </div>
-              </div>
+              <FormError title="Unable to transcribe recording">{error}</FormError>
             )}
 
             {/* Transcribe Submit Button */}

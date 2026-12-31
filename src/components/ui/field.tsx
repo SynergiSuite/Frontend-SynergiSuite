@@ -1,6 +1,7 @@
 "use client"
 
 import { useMemo } from "react"
+import { FieldErrorMessage } from "@/components/reui/form-error"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { Label } from "@/components/ui/label"
@@ -223,14 +224,9 @@ function FieldError({
   }
 
   return (
-    <div
-      role="alert"
-      data-slot="field-error"
-      className={cn("text-sm font-medium leading-5 text-destructive", className)}
-      {...props}
-    >
+    <FieldErrorMessage className={className} {...props}>
       {content}
-    </div>
+    </FieldErrorMessage>
   )
 }
 

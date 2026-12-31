@@ -1,9 +1,10 @@
 "use client";
 
+import { FormError } from "@/components/reui/form-error";
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { CircleDollarSign, LoaderCircle, Mail, UserPlus } from "lucide-react";
 import { gsap } from "gsap";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -18,7 +19,6 @@ import {
 import {
   Field,
   FieldDescription,
-  FieldError,
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
@@ -169,9 +169,7 @@ export default function AddEmployee({
         <form onSubmit={handleSubmit} noValidate>
           <div data-invite-section className="px-6 py-6 sm:px-8">
             {error && (
-              <FieldError className="mb-5 rounded-xl border border-destructive/20 bg-destructive/5 px-4 py-3">
-                {error}
-              </FieldError>
+              <FormError title="Unable to invite employee" className="mb-5">{error}</FormError>
             )}
 
             <Card variant="subtle" size="sm" className="mb-6">

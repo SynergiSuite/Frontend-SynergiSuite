@@ -1,12 +1,12 @@
 "use client";
 
+import { FormError } from "@/components/reui/form-error";
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { ZodError } from "zod";
 import { verificationSchema } from "../schema/verificationSchema";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Terminal,
   ChevronLeft,
   ShieldCheck,
   RotateCcw,
@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { CookieManager } from "@/lib/cookieManager";
 import { gsap } from "gsap";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 
 export default function VerifyCode() {
   const [error, setError] = useState<string | null>(null);
@@ -269,19 +269,7 @@ export default function VerifyCode() {
             {/* Error Alert */}
             <AnimatePresence>
               {error && (
-                <motion.div
-                  initial={{ opacity: 0, y: -10, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -10, scale: 0.98 }}
-                  transition={{ duration: 0.25 }}
-                  className="rounded-2xl border border-red-500/30 bg-red-500/10 p-3.5 text-xs text-red-200 shadow-[0_0_20px_rgba(239,68,68,0.15)] flex items-start gap-3"
-                >
-                  <Terminal className="h-4 w-4 shrink-0 text-red-400 mt-0.5" />
-                  <div>
-                    <p className="font-bold text-red-400">Verification Failed</p>
-                    <p className="text-red-200/80 text-[11px] mt-0.5">{error}</p>
-                  </div>
-                </motion.div>
+                <FormError title="Email verification failed">{error}</FormError>
               )}
             </AnimatePresence>
 

@@ -13,7 +13,7 @@ import { playNotificationSound } from "@/lib/soundUtils";
 import { getCallToken, getCurrentCall } from "@/app/collab-station/apis/callApi";
 import { normalizeMeetingDto } from "@/app/meetings/types/meetingTypes";
 import CallOverlay from "@/app/collab-station/CallOverlay";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 
 // ─── Debug Logger ────────────────────────────────────────────────────────────
 

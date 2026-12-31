@@ -15,7 +15,7 @@ import LoaderCustom from "@/components/ui/loader-custom";
 import { Button } from "@/components/ui/button";
 import { Users, MessageSquarePlus } from "lucide-react";
 import { ChatChannel, Message, ChatThreadMap, Attachment } from "./types";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 import { authHeaders, backendBaseUrl, getAccessToken, readTokenUser, TokenUser, UserId } from "./helpers/mainHelper";
 import { formatMissedCallMessage, getMissedCallPreview } from "./helpers/callHelperFunctions";
 import { formatChatTime, formatMessage, formatMessagePreview, RawChatMessage } from "./helpers/chatHelperFunctions";

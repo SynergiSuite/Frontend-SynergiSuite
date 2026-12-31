@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef, useCallback, useMemo } from "react"
 import { useRouter } from "next/navigation";
 import { gsap } from "gsap";
 import { Loader2 } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 import { CookieManager } from "@/lib/cookieManager";
 import AnalyticsHeader, { AnalyticsTab, TimeRange } from "./analyticsHeader";
 import AnalyticsKpiCards from "./analyticsKpiCards";

@@ -1,9 +1,9 @@
+import { getAuthErrorMessage, readAuthResponse } from "@/lib/auth-errors";
+import { FormError } from "@/components/reui/form-error";
 import React, { useState } from "react";
 import { signupScheme } from "./schema/signupSchema";
 import { ZodError } from "zod";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { LockKeyhole, Mail, Terminal, UserRound } from "lucide-react";
-import { motion } from "framer-motion";
+import { LockKeyhole, Mail, UserRound } from "lucide-react";
 import { Button } from "@/global/buttons";
 import { useRouter } from "next/navigation";
 import { CookieManager } from "@/lib/cookieManager";
@@ -43,13 +43,12 @@ export default function Signup() {
         body: JSON.stringify(userData),
       });
 
-      const responseData = await res.json();
-      if (!res.ok) {
-        throw new Error(
-          responseData.message ||
-            "Failed to create an account. Try Again later.",
-        );
-      }
+      const responseData = await readAuthResponse<Awaited<ReturnType<Response["json"]>>>(
+        res,
+        "We could not create your account. Please try again.",
+        "signup",
+      );
+
       setError(null);
       CookieManager("set", "verify-token", responseData.access_token);
 
@@ -104,10 +103,8 @@ export default function Signup() {
     } catch (error) {
       if (error instanceof ZodError) {
         setError(error.issues[0]?.message || "Invalid input");
-      } else if (error instanceof Error) {
-        setError(error.message || "Something went wrong. Try again later.");
       } else {
-        setError("Unknown error occurred.");
+        setError(getAuthErrorMessage(error, "Something went wrong. Please try again."));
       }
       setIsLoading(false);
     }
@@ -123,22 +120,7 @@ export default function Signup() {
       >
         {/* Error Alert */}
         {error && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.3 }}
-          >
-            <Alert variant="destructive" className="bg-red-500/10 border border-red-500/20 text-red-200 rounded-xl px-4 py-3 flex items-start gap-3 shadow-[0_0_15px_rgba(239,68,68,0.1)]">
-              <Terminal className="text-red-400 mt-0.5" size={18} />
-              <div>
-                <AlertTitle className="text-red-400 font-semibold text-sm">Heads up!</AlertTitle>
-                <AlertDescription className="text-red-200/80 text-xs mt-1">
-                  {error}
-                </AlertDescription>
-              </div>
-            </Alert>
-          </motion.div>
+          <FormError title="Unable to create account">{error}</FormError>
         )}
 
         {/* Full Name Input */}

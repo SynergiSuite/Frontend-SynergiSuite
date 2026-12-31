@@ -15,7 +15,7 @@ import {
   Users,
 } from "lucide-react";
 import { ChatChannel } from "./types";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 import { editCustomGroupApi } from "./apis/DirectChats/CustomGroups/editCustomGroupApi";
 import { deleteCustomGroupApi } from "./apis/DirectChats/CustomGroups/deleteCustomGroupApi";
 import { removeGroupMemberApi } from "./apis/DirectChats/CustomGroups/removeGroupMemberApi";

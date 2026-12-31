@@ -13,7 +13,7 @@ import {
   UserPlus,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -210,7 +210,7 @@ export default function NotificationBell() {
           setUnreadCount((count) => count + 1);
         }
         playNotificationSound();
-        toast(notification.title, {
+        toast.info(notification.title, {
           description: bodyText || undefined,
           action: {
             label: "View",

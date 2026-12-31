@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { FileType } from "./statesCards";
 import { getViewUrlApi } from "./apis/getViewUrlApi";
 import { getCategoryIcon, getCategoryBadge, getScopeBadge } from "./filesTableRows";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 
 type FileDetailProps = {
   file: FileType | null;

@@ -12,7 +12,7 @@ import {
   Plus,
   RefreshCw,
 } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 
 import { getTeamsApi } from "@/app/projects/apis/getAllTeamsApi";
 import { Button } from "@/components/ui/button";

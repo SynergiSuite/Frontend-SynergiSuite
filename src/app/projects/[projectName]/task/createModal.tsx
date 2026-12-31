@@ -24,6 +24,7 @@ import {
 import {
   Field,
   FieldDescription,
+  FieldError,
   FieldLabel,
 } from "@/components/ui/field";
 import {
@@ -175,9 +176,7 @@ export default function NewTaskModal({
               className={inputClassName}
             />
             {title.trim().length > 0 && title.trim().length < 3 && (
-              <FieldDescription className="text-[11px] text-destructive mt-1">
-                Title must be at least 3 characters.
-              </FieldDescription>
+              <FieldError>Title must be at least 3 characters.</FieldError>
             )}
           </Field>
 

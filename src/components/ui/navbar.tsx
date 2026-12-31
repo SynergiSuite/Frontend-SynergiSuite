@@ -19,7 +19,7 @@ import {
   Zap,
 } from "lucide-react";
 import { gsap } from "gsap";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 
 import NotificationBell from "@/components/notifications/NotificationBell";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";

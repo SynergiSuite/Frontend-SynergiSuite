@@ -627,12 +627,156 @@ body {
   transition: background-color 9999s ease-out, color 9999s ease-out;
 }
 
-.session-light-input:-webkit-autofill,
-.session-light-input:-webkit-autofill:hover,
-.session-light-input:-webkit-autofill:focus,
-.session-light-input:-webkit-autofill:active {
-  -webkit-text-fill-color: #111827;
-  caret-color: #111827;
-  box-shadow: 0 0 0 1000px #fff inset;
-  transition: background-color 9999s ease-out, color 9999s ease-out;
+/* Match the neutral field surface when the browser fills saved details.
+   Preserve Tailwind's focus and validation rings around the inset fill. */
+input:is(.session-light-input, .bg-v2-neutral-100):is(:autofill, :-webkit-autofill) {
+  -webkit-text-fill-color: var(--color-v2-neutral-600, #111827);
+  caret-color: var(--color-v2-neutral-600, #111827);
+  box-shadow:
+    inset 0 0 0 1000px var(--color-v2-neutral-100, #fff),
+    var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000),
+    var(--tw-shadow, 0 0 #0000);
+}
+
+/* ReUI notifications: neutral surfaces, semantic icons, and consistent actions. */
+.reui-toaster[data-sonner-toaster] {
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+.reui-toaster [data-sonner-toast].reui-toast {
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 40px 16px 16px;
+  border-radius: 12px;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 6px -4px rgb(0 0 0 / 0.08), 0 12px 28px -8px rgb(0 0 0 / 0.14);
+}
+
+.reui-toaster .reui-toast [data-content] {
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+}
+
+.reui-toaster .reui-toast [data-title] {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.reui-toaster .reui-toast [data-description] {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.reui-toaster .reui-toast [data-icon] {
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  border-radius: 8px;
+  justify-content: center;
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.reui-toaster .reui-toast[data-type="success"] [data-icon] {
+  background: light-dark(#ecfdf5, #052e24);
+  color: light-dark(#047857, #6ee7b7);
+}
+
+.reui-toaster .reui-toast[data-type="error"] [data-icon] {
+  background: light-dark(#fff1f2, #4c0519);
+  color: light-dark(#be123c, #fda4af);
+}
+
+.reui-toaster .reui-toast[data-type="warning"] [data-icon] {
+  background: light-dark(#fffbeb, #451a03);
+  color: light-dark(#b45309, #fcd34d);
+}
+
+.reui-toaster .reui-toast:is([data-type="info"], [data-type="loading"]) [data-icon] {
+  background: light-dark(#eff6ff, #172554);
+  color: light-dark(#1d4ed8, #93c5fd);
+}
+
+.reui-toaster[data-sonner-theme="light"] { color-scheme: light; }
+.reui-toaster[data-sonner-theme="dark"] { color-scheme: dark; }
+
+.reui-toaster .reui-toast [data-close-button] {
+  top: 10px;
+  inset-inline-start: auto;
+  inset-inline-end: 10px;
+  transform: none;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted-foreground);
+}
+
+.reui-toaster .reui-toast [data-close-button]:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.reui-toaster .reui-toast [data-button] {
+  flex-shrink: 0;
+  height: 28px;
+  margin-inline-start: 0;
+  padding-inline: 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.reui-toaster .reui-toast [data-cancel] {
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.reui-toaster .reui-toast :is([data-button], [data-close-button]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .reui-toaster [data-sonner-toast].reui-toast {
+    flex-wrap: wrap;
+  }
+
+  .reui-toaster .reui-toast [data-content] {
+    flex-basis: calc(100% - 40px);
+  }
+
+  .reui-toaster .reui-toast [data-button] {
+    margin-inline-start: 40px;
+  }
+}
+
+/* A short crossfade avoids an abrupt swap between the two auth layouts. */
+::view-transition-group(root) {
+  animation-duration: 180ms;
+  animation-timing-function: ease-out;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
 }

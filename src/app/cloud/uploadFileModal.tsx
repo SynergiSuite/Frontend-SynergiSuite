@@ -27,7 +27,7 @@ import { getPresignedUrlApi } from "./apis/getPresignedUrlApi";
 import { createDocumentApi } from "./apis/createDocumentApi";
 import { getAllProjectsApi } from "@/app/projects/apis/getAllProjectsApi";
 import { Projects } from "@/app/projects/schemas/project";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 
 type UploadFileModalProps = {
   onClose: () => void;

@@ -1,5 +1,6 @@
 "use client";
 
+import { FormError } from "@/components/reui/form-error";
 import {
   useCallback,
   useEffect,
@@ -29,7 +30,7 @@ import {
   Volume2,
 } from "lucide-react";
 import { gsap } from "gsap";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 
 import { fetchRoles } from "@/app/employees/apis/getRoleApi";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -44,7 +45,6 @@ import {
 import {
   Field,
   FieldDescription,
-  FieldError,
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
@@ -580,7 +580,7 @@ export default function SettingsPanel() {
                       />
                     </Field>
                   </FieldGroup>
-                  {passwordError && <FieldError className="mt-3">{passwordError}</FieldError>}
+                  {passwordError && <FormError title="Unable to update password" className="mt-3">{passwordError}</FormError>}
                 </SettingsSection>
 
                 <SettingsSection
@@ -736,7 +736,7 @@ export default function SettingsPanel() {
                       </div>
 
                       {rolesError && (
-                        <div className="mt-4 rounded-xl border border-destructive/20 bg-destructive/5 p-3 text-sm text-destructive">
+                        <FormError title="Unable to load roles" className="mt-4">
                           {rolesError}{" "}
                           <button
                             type="button"
@@ -745,7 +745,7 @@ export default function SettingsPanel() {
                           >
                             Try again
                           </button>
-                        </div>
+                        </FormError>
                       )}
 
                       {isLoadingRoles ? (

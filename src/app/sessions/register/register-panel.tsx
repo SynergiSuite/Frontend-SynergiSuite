@@ -1,5 +1,6 @@
 "use client";
 
+import { FormError } from "@/components/reui/form-error";
 import {
   useCallback,
   useEffect,
@@ -28,7 +29,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { gsap } from "gsap";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 
 import { registerBusinessScheme } from "@/app/session/schema/registerBusinessSchema";
 import { Button } from "@/components/ui/button";
@@ -568,13 +569,7 @@ export default function RegisterPanel() {
               </Field>
 
               {formError && (
-                <div
-                  ref={errorRef}
-                  role="alert"
-                  className="mt-5 rounded-xl border border-destructive/25 bg-destructive/5 px-4 py-3 text-sm leading-5 text-destructive"
-                >
-                  {formError}
-                </div>
+                <FormError ref={errorRef} title="Workspace setup failed" className="mt-5">{formError}</FormError>
               )}
 
               <div ref={formContentRef} key={mode} className="mt-6">

@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { motion as m } from "framer-motion";
 import { X, Calendar, Video } from "lucide-react";
 import { CreateMeetingPayload } from "./types/meetingTypes";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 
 interface GroupOption {
   id: string;

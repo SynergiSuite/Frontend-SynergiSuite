@@ -19,7 +19,7 @@ import {
   Filter,
   FileText,
 } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 import MeetingTranscriptionModal from "./MeetingTranscriptionModal";
 import { TranscriptionResult } from "./apis/transcribeApi";
 import { getRecording, stopRecording, getRecordingPlaybackUrl, getOrGenerateMeetingTranscript } from "./apis/recordingApi";

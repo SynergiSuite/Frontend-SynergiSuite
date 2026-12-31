@@ -1,21 +1,25 @@
 "use client";
 
 import localFont from "next/font/local";
+import dynamic from "next/dynamic";
 import { jwtVerify } from "jose";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import "./globals.css";
-import Sidebar from "../components/ui/sidebar";
-import Navbar from "../components/ui/navbar";
 import LoaderCustom from "../components/ui/loader-custom";
 import { CookieManager } from "@/lib/cookieManager";
-import { Toaster } from "@/components/ui/sonner"
-import RightSidebar from "./projects/[projectName]/timeline/rightsidebar";
+import { Toaster } from "@/components/reui/sonner";
 import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import Logo from "@/assets/Logo.png";
-import RealtimeProvider from "@/providers/RealtimeProvider";
+import { RateLimitNotice } from "@/components/rate-limit-notice";
+import { reportRateLimit } from "@/lib/rate-limit";
+
+const Sidebar = dynamic(() => import("@/components/ui/sidebar"));
+const Navbar = dynamic(() => import("@/components/ui/navbar"));
+const RightSidebar = dynamic(() => import("@/app/projects/[projectName]/timeline/rightsidebar"));
+const RealtimeProvider = dynamic(() => import("@/providers/RealtimeProvider"));
 
 const access_secret = new TextEncoder().encode("synergi_user");
 
@@ -139,7 +143,12 @@ export default function RootLayout({
         }
       }
 
-      return originalFetch(input, init);
+      return originalFetch(input, init).then((response) => {
+        if (isBackendReq && response.status === 429) {
+          reportRateLimit(response);
+        }
+        return response;
+      });
     };
 
     patchedWindow.__ngrokFetchPatched = true;
@@ -437,6 +446,7 @@ export default function RootLayout({
               </aside>
             )}
             
+            <RateLimitNotice />
             <Toaster />
           </div>
         </div>

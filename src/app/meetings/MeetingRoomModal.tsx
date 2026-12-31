@@ -29,7 +29,7 @@ import {
 } from "lucide-react";
 import { MeetingResponseDto, MeetingTokenResponse } from "./types/meetingTypes";
 import { motion } from "framer-motion";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 import { TranscriptionResult } from "./apis/transcribeApi";
 import { getOrGenerateMeetingTranscript, getRecording, stopRecording, waitForRecordingPlaybackUrl } from "./apis/recordingApi";
 import { MeetingRecording } from "./types/recordingTypes";

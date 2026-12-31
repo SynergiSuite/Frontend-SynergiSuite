@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { AlertTriangle, LoaderCircle, Trash2 } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 
 import { Button } from "@/components/ui/button";
 import {

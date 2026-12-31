@@ -12,7 +12,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 import { deleteFeedbackApi } from "./apis/deleteFeedbackApi";
 
 interface DeleteTicketModalProps {

@@ -21,7 +21,7 @@ import { getAllProjectsApi } from "@/app/projects/apis/getAllProjectsApi";
 import { getTeamsApi } from "@/app/teams/apis/getTeamsApi";
 import getEmployeeAnalyticsApi from "@/app/analytics/apis/getEmployeeAnalyticsApi";
 import { CookieManager } from "@/lib/cookieManager";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 
 interface Props {
   input: string;

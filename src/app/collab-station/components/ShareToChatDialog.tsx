@@ -1,5 +1,6 @@
 "use client";
 
+import { FormError } from "@/components/reui/form-error";
 import React, { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -9,11 +10,10 @@ import {
   Search,
   Send,
   Users,
-  AlertCircle,
   Loader2,
   Share2,
 } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { CollabGroup, SharedEntityType } from "../types";
@@ -462,13 +462,7 @@ export default function ShareToChatDialog({
 
           {/* Server Error Message */}
           {serverError && (
-            <div className="flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-300">
-              <AlertCircle className="size-4 shrink-0 text-rose-400 mt-0.5" />
-              <div className="min-w-0 flex-1">
-                <p className="font-semibold text-rose-200">Unable to share item</p>
-                <p className="mt-0.5 leading-relaxed">{serverError}</p>
-              </div>
-            </div>
+            <FormError title="Unable to share item">{serverError}</FormError>
           )}
         </div>
 

@@ -11,7 +11,7 @@ import {
   Clock3,
   FolderKanban,
 } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/components/reui/sonner";
 import { AnimatePresence } from "framer-motion";
 
 import LoaderCustom from "@/components/ui/loader-custom";
